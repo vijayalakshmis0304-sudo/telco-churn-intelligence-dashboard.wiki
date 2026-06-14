@@ -8,7 +8,7 @@ No local setup required. Everything runs in the cloud.
 
 **1. Open the notebook in Colab**
 
-Go to [[colab.research.google.com](https://colab.research.google.com/)](https://colab.research.google.com) → File → Upload notebook → select `telco_churn_analysis.ipynb`
+Go to [[colab.research.google.com](https://colab.research.google.com/)](https://colab.research.google.com) → File → Upload notebook → select `Code/telco_churn_analysis.ipynb`
 
 Or click **Open in Colab** if the badge is present in the README.
 
@@ -55,8 +55,8 @@ files.download('feature_importance_shap.csv')
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/your-username/telco-churn-prediction.git
-cd telco-churn-prediction
+git clone https://github.com/vijayalakshmis0304-sudo/telco-churn-intelligence-dashboard.git
+cd telco-churn-intelligence-dashboard
 ```
 
 **2. Create a virtual environment (recommended)**
@@ -74,23 +74,17 @@ venv\Scripts\activate
 **3. Install dependencies**
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn xgboost shap scipy jupyter
-```
-
-Or if a `requirements.txt` is present:
-
-```bash
 pip install -r requirements.txt
 ```
 
 **4. Add the dataset**
 
-Place `WA_Fn-UseC_-Telco-Customer-Churn.csv` in the root of the project directory (same level as the notebook).
+Place `WA_Fn-UseC_-Telco-Customer-Churn.csv` inside the `Dataset/` folder.
 
 **5. Launch Jupyter**
 
 ```bash
-jupyter notebook telco_churn_analysis.ipynb
+jupyter notebook Code/telco_churn_analysis.ipynb
 ```
 
 **6. Run all cells**
@@ -104,7 +98,7 @@ Kernel → Restart & Run All
 If you just want to explore the results without running the notebook:
 
 1. Download or clone the repo
-2. Open `telco_churn_dashboard.html` in any modern browser (Chrome, Firefox, Edge, Safari)
+2. Open `Dashboard-HTML/telco_churn_dashboard.html` in any modern browser (Chrome, Firefox, Edge, Safari)
 3. No server, no installation, no dependencies
 
 The dashboard is entirely self-contained. All data is hardcoded from the notebook's output.
