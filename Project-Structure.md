@@ -1,33 +1,28 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Project Structure</h1>
-<pre><code>telco-churn-prediction/
+<pre><code>telco-churn-intelligence-dashboard/
 │
-├── telco_churn_analysis.ipynb            # Main notebook — full ML pipeline
-├── telco_churn_dashboard.html            # Interactive analytics dashboard
-├── README.md                             # Project overview and quick-start
+├── Code/
+│   └── telco_churn_analysis.ipynb            # Main notebook — full ML pipeline
 │
-├── data/
-│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv   # Source dataset (IBM Watson)
+├── Dashboard-HTML/
+│   └── telco_churn_dashboard.html            # Interactive analytics dashboard (open in browser)
 │
-├── outputs/
-│   ├── churn_predictions.csv             # XGBoost predictions + risk tiers for test set
-│   ├── model_comparison.csv              # AUC-ROC + F1 for all three models
-│   └── feature_importance_shap.csv       # Mean absolute SHAP values, all 30 features
+├── Dashboard-Preview/
+│   └── dashboard-preview.png                 # Screenshot used in README preview
 │
-├── images/
-│   ├── eda_overview.png                  # 4-panel EDA (distribution, charges, contract, tenure)
-│   ├── correlation_heatmap.png           # Feature correlation matrix (encoded features)
-│   ├── roc_curve.png                     # ROC curves — LR, RF, XGBoost overlaid
-│   ├── shap_bar.png                      # SHAP global importance bar chart
-│   ├── shap_dot.png                      # SHAP beeswarm dot plot (directionality)
-│   └── confusion_matrix.png             # XGBoost confusion matrix on test set
+├── Dataset/
+│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv # Source dataset (IBM Watson · 7,043 rows)
 │
-└── requirements.txt                      # Python dependencies
+├── .gitignore
+├── LICENSE                                   # MIT License
+├── requirements.txt                          # Python dependencies
+└── README.md
 </code></pre>
 <hr>
 <h2>File Descriptions</h2>
-<h3><code>telco_churn_analysis.ipynb</code></h3>
+<h3><code>Code/telco_churn_analysis.ipynb</code></h3>
 <p>The core of the project. A single Jupyter notebook covering the entire pipeline:</p>
 
 Cell | Stage
@@ -52,84 +47,57 @@ Cell | Stage
 
 
 <hr>
-<h3><code>telco_churn_dashboard.html</code></h3>
+<h3><code>Dashboard-HTML/telco_churn_dashboard.html</code></h3>
 <p>A standalone HTML file with embedded CSS and JavaScript. Requires only a browser to open. Uses Chart.js (loaded from CDN) for interactive bar and donut charts. All data is hardcoded from the notebook output.</p>
 <hr>
-<h3><code>data/WA_Fn-UseC_-Telco-Customer-Churn.csv</code></h3>
-<p>The raw source dataset. Must be present in the same directory as the notebook (or in <code>data/</code> with the path updated in cell 3). Not committed to the repo if large — download from <a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn">Kaggle</a>.</p>
+<h3><code>Dashboard-Preview/dashboard-preview.png</code></h3>
+<p>A screenshot of the dashboard used in the README as a visual preview. Helps visitors understand what the project looks like without clicking through to the HTML file.</p>
 <hr>
-<h3><code>outputs/churn_predictions.csv</code></h3>
-<p>One row per test-set customer (1,409 rows). Columns:</p>
-<ul>
-<li>All 30 encoded model features</li>
-<li><code>churn_probability</code> — XGBoost predicted probability (0–1)</li>
-<li><code>predicted_churn</code> — binary label at 0.5 threshold</li>
-<li><code>actual_churn</code> — ground truth</li>
-<li><code>risk_tier</code> — Low Risk / Medium Risk / High Risk</li>
-</ul>
-<hr>
-<h3><code>outputs/model_comparison.csv</code></h3>
-<p>Three rows — one per model:</p>
-<pre><code>model,auc_roc,f1_score
-XGBoost,0.8452,0.6029
-Logistic Regression,0.8421,0.6040
-Random Forest,0.8204,0.5482
-</code></pre>
-<hr>
-<h3><code>outputs/feature_importance_shap.csv</code></h3>
-<p>30 rows — one per feature — sorted by <code>shap_importance</code> descending:</p>
-<pre><code>feature,shap_importance
-tenure,0.516194
-Contract_Two year,0.514144
-InternetService_Fiber optic,0.345648
-...
-</code></pre>
+<h3><code>Dataset/WA_Fn-UseC_-Telco-Customer-Churn.csv</code></h3>
+<p>The raw source dataset. Must be uploaded to the same directory as the notebook when running in Colab, or placed at the path referenced in cell 3 when running locally. Available on <a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn">Kaggle</a>.</p>
 <hr>
 <h3><code>requirements.txt</code></h3>
-<pre><code>pandas&gt;=1.5
-numpy&gt;=1.23
-matplotlib&gt;=3.6
-seaborn&gt;=0.12
-scikit-learn&gt;=1.2
-xgboost&gt;=1.7
-shap&gt;=0.41
-scipy&gt;=1.9
-jupyter&gt;=1.0
-</code></pre></body></html><!--EndFragment-->
+<pre><code>pandas&gt;=1.5.0
+numpy&gt;=1.23.0
+matplotlib&gt;=3.6.0
+seaborn&gt;=0.12.0
+scikit-learn&gt;=1.2.0
+xgboost&gt;=1.7.0
+shap&gt;=0.41.0
+scipy&gt;=1.9.0
+jupyter&gt;=1.0.0
+ipykernel&gt;=6.0.0
+</code></pre>
+<p>Install with: <code>pip install -r requirements.txt</code></p></body></html><!--EndFragment-->
 </body>
 </html># Project Structure
 
 ```
-telco-churn-prediction/
+telco-churn-intelligence-dashboard/
 │
-├── telco_churn_analysis.ipynb            # Main notebook — full ML pipeline
-├── telco_churn_dashboard.html            # Interactive analytics dashboard
-├── README.md                             # Project overview and quick-start
+├── Code/
+│   └── telco_churn_analysis.ipynb            # Main notebook — full ML pipeline
 │
-├── data/
-│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv   # Source dataset (IBM Watson)
+├── Dashboard-HTML/
+│   └── telco_churn_dashboard.html            # Interactive analytics dashboard (open in browser)
 │
-├── outputs/
-│   ├── churn_predictions.csv             # XGBoost predictions + risk tiers for test set
-│   ├── model_comparison.csv              # AUC-ROC + F1 for all three models
-│   └── feature_importance_shap.csv       # Mean absolute SHAP values, all 30 features
+├── Dashboard-Preview/
+│   └── dashboard-preview.png                 # Screenshot used in README preview
 │
-├── images/
-│   ├── eda_overview.png                  # 4-panel EDA (distribution, charges, contract, tenure)
-│   ├── correlation_heatmap.png           # Feature correlation matrix (encoded features)
-│   ├── roc_curve.png                     # ROC curves — LR, RF, XGBoost overlaid
-│   ├── shap_bar.png                      # SHAP global importance bar chart
-│   ├── shap_dot.png                      # SHAP beeswarm dot plot (directionality)
-│   └── confusion_matrix.png             # XGBoost confusion matrix on test set
+├── Dataset/
+│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv # Source dataset (IBM Watson · 7,043 rows)
 │
-└── requirements.txt                      # Python dependencies
+├── .gitignore
+├── LICENSE                                   # MIT License
+├── requirements.txt                          # Python dependencies
+└── README.md
 ```
 
 ---
 
 ## File Descriptions
 
-### `telco_churn_analysis.ipynb`
+### `Code/telco_churn_analysis.ipynb`
 
 The core of the project. A single Jupyter notebook covering the entire pipeline:
 
@@ -155,67 +123,37 @@ The core of the project. A single Jupyter notebook covering the entire pipeline:
 
 ---
 
-### `telco_churn_dashboard.html`
+### `Dashboard-HTML/telco_churn_dashboard.html`
 
 A standalone HTML file with embedded CSS and JavaScript. Requires only a browser to open. Uses Chart.js (loaded from CDN) for interactive bar and donut charts. All data is hardcoded from the notebook output.
 
 ---
 
-### `data/WA_Fn-UseC_-Telco-Customer-Churn.csv`
+### `Dashboard-Preview/dashboard-preview.png`
 
-The raw source dataset. Must be present in the same directory as the notebook (or in `data/` with the path updated in cell 3). Not committed to the repo if large — download from [[Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
-
----
-
-### `outputs/churn_predictions.csv`
-
-One row per test-set customer (1,409 rows). Columns:
-
-- All 30 encoded model features
-- `churn_probability` — XGBoost predicted probability (0–1)
-- `predicted_churn` — binary label at 0.5 threshold
-- `actual_churn` — ground truth
-- `risk_tier` — Low Risk / Medium Risk / High Risk
+A screenshot of the dashboard used in the README as a visual preview. Helps visitors understand what the project looks like without clicking through to the HTML file.
 
 ---
 
-### `outputs/model_comparison.csv`
+### `Dataset/WA_Fn-UseC_-Telco-Customer-Churn.csv`
 
-Three rows — one per model:
-
-```
-model,auc_roc,f1_score
-XGBoost,0.8452,0.6029
-Logistic Regression,0.8421,0.6040
-Random Forest,0.8204,0.5482
-```
-
----
-
-### `outputs/feature_importance_shap.csv`
-
-30 rows — one per feature — sorted by `shap_importance` descending:
-
-```
-feature,shap_importance
-tenure,0.516194
-Contract_Two year,0.514144
-InternetService_Fiber optic,0.345648
-...
-```
+The raw source dataset. Must be uploaded to the same directory as the notebook when running in Colab, or placed at the path referenced in cell 3 when running locally. Available on [[Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
 
 ---
 
 ### `requirements.txt`
 
 ```
-pandas>=1.5
-numpy>=1.23
-matplotlib>=3.6
-seaborn>=0.12
-scikit-learn>=1.2
-xgboost>=1.7
-shap>=0.41
-scipy>=1.9
-jupyter>=1.0
+pandas>=1.5.0
+numpy>=1.23.0
+matplotlib>=3.6.0
+seaborn>=0.12.0
+scikit-learn>=1.2.0
+xgboost>=1.7.0
+shap>=0.41.0
+scipy>=1.9.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
 ```
+
+Install with: `pip install -r requirements.txt`
